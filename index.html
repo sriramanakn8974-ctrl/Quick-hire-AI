@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Hire AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #0d1117;
+      font-family: 'Inter', sans-serif;
+      color: #e0eaf0;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 45% at 10% 10%, rgba(0,180,160,0.13) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 40% at 90% 90%, rgba(10,70,200,0.15) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ══════════════════════════════
+       HEADER / NAVBAR
+    ══════════════════════════════ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0,200,170,0.1);
+    }
+
+    /* Small logo in header */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo svg {
+      width: 38px;
+      height: 38px;
+      filter: drop-shadow(0 0 8px rgba(0,210,180,0.4));
+    }
+    .nav-logo-text {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .nav-logo-text span {
+      color: #00d4b0;
+    }
+
+    /* Login button in navbar */
+    .btn-login {
+      display: inline-block;
+      text-decoration: none;
+      padding: 10px 32px;
+      border-radius: 10px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(90deg, #0070b8, #00b49a);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 3px 20px rgba(0,175,155,0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,200,170,0.45);
+    }
+    .btn-login:active { transform: scale(0.97); }
+
+    /* ══════════════════════════════
+       PAGE CONTENT
+    ══════════════════════════════ */
+    .page {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 24px 48px;
+      gap: 48px;
+    }
+
+    /* ══════════════════════════════
+       HERO LOGO
+    ══════════════════════════════ */
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      animation: fadeUp 0.7s ease both;
+    }
+    .logo-svg {
+      width: 110px;
+      height: 110px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 20px rgba(0,210,180,0.38));
+    }
+    .logo-text-block {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      gap: 2px;
+    }
+    .logo-quick {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+    .logo-hire-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-hire {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+    .logo-ai-badge {
+      background: #2a2f3a;
+      border: 1px solid #3a4050;
+      color: #c8d0dc;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-family: 'Inter', sans-serif;
+      align-self: center;
+    }
+
+    /* ══════════════════════════════
+       TAGLINE
+    ══════════════════════════════ */
+    .tagline {
+      font-size: 1rem;
+      color: rgba(150,200,210,0.6);
+      font-weight: 300;
+      letter-spacing: 0.6px;
+      animation: fadeUp 0.7s 0.1s ease both;
+      margin-top: -24px;
+    }
+
+    /* ══════════════════════════════
+       FEATURE CARDS
+    ══════════════════════════════ */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 860px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .feat-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(0,200,170,0.12);
+      border-radius: 16px;
+      padding: 22px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .feat-card:hover {
+      border-color: rgba(0,210,180,0.35);
+      background: rgba(0,200,170,0.05);
+      transform: translateY(-3px);
+    }
+    .feat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(0,180,200,0.18), rgba(0,160,130,0.18));
+      border: 1px solid rgba(0,210,180,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .feat-body h3 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #d0eae8;
+      margin-bottom: 4px;
+      letter-spacing: 0.2px;
+    }
+    .feat-body p {
+      font-size: 0.8rem;
+      color: rgba(150,185,195,0.65);
+      line-height: 1.55;
+      font-weight: 300;
+    }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      color: rgba(100,135,150,0.4);
+      font-size: 0.75rem;
+      letter-spacing: 0.3px;
+      animation: fadeUp 0.7s 0.35s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 520px) {
+      header { padding: 14px 20px; }
+      .logo-quick, .logo-hire { font-size: 2.4rem; }
+      .logo-svg { width: 80px; height: 80px; }
+      .btn-login { padding: 9px 22px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HEADER WITH LOGIN BUTTON ══ -->
+  <header>
+    <a class="nav-logo" href="#">
+      <svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ng1" x1="10" y1="100" x2="80" y2="5" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0060c0"/>
+            <stop offset="50%" stop-color="#00b4c8"/>
+            <stop offset="100%" stop-color="#00d48a"/>
+          </linearGradient>
+          <linearGradient id="ng2" x1="30" y1="90" x2="75" y2="10" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0080d0"/>
+            <stop offset="100%" stop-color="#00e0a0"/>
+          </linearGradient>
+        </defs>
+        <path d="M 55 8 A 47 47 0 1 1 20 88" stroke="url(#ng1)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+        <path d="M 60 18 L 38 58 L 52 58 L 48 90 L 72 50 L 58 50 Z" fill="url(#ng2)"/>
+        <line x1="62" y1="42" x2="84" y2="14" stroke="url(#ng1)" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="84,14 72,16 82,26" fill="#00d48a"/>
+      </svg>
+      <span class="nav-logo-text">QUICK <span>HIRE</span> AI</span>
+    </a>
+
+    <a class="btn-login" href="https://aiquickhire.lovable.app" target="_blank" rel="noopener">
+      Login
+    </a>
+  </header>
+
+  <!-- ══ MAIN CONTENT ══ -->
+  <div class="page">
+
+    <!-- Hero Logo -->
+    <div class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grad1" x1="10" y1="100" x2="80" y2="5" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0060c0"/>
+            <stop offset="50%" stop-color="#00b4c8"/>
+            <stop offset="100%" stop-color="#00d48a"/>
+          </linearGradient>
+          <linearGradient id="grad2" x1="30" y1="90" x2="75" y2="10" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0080d0"/>
+            <stop offset="100%" stop-color="#00e0a0"/>
+          </linearGradient>
+        </defs>
+        <path d="M 55 8 A 47 47 0 1 1 20 88" stroke="url(#grad1)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+        <path d="M 60 18 L 38 58 L 52 58 L 48 90 L 72 50 L 58 50 Z" fill="url(#grad2)"/>
+        <line x1="62" y1="42" x2="84" y2="14" stroke="url(#grad1)" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="84,14 72,16 82,26" fill="#00d48a"/>
+      </svg>
+
+      <div class="logo-text-block">
+        <span class="logo-quick">QUICK</span>
+        <div class="logo-hire-row">
+          <span class="logo-hire">HIRE</span>
+          <span class="logo-ai-badge">AI</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="tagline">Local Job Connector · Tamil Nadu</p>
+
+    <!-- Feature Cards -->
+    <div class="features">
+      <div class="feat-card">
+        <div class="feat-icon">📍</div>
+        <div class="feat-body">
+          <h3>Location-Based Matching</h3>
+          <p>Find workers or customers within your area across Tamil Nadu instantly.</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🤖</div>
+        <div class="feat-body">
+          <h3>AI-Powered</h3>
+          <p>Smart recommendations connect the right worker to the right job, fast.</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🌐</div>
+        <div class="feat-body">
+          <h3>Bilingual EN / தமிழ்</h3>
+          <p>Fully available in English and Tamil for everyone in the region.</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🧑‍🔧</div>
+        <div class="feat-body">
+          <h3>All Skilled Trades</h3>
+          <p>Electricians, plumbers, drivers, painters, carpenters and more.</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">✅</div>
+        <div class="feat-body">
+          <h3>Trusted Profiles</h3>
+          <p>Verified worker profiles so customers hire with confidence.</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📱</div>
+        <div class="feat-body">
+          <h3>Mobile-First</h3>
+          <p>Designed for phones — quick to use on the go, anywhere, anytime.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>© 2026 Quick Hire AI · Tamil Nadu, India</footer>
+  </div>
+
+</body>
+</html>
